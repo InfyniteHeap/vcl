@@ -13,10 +13,8 @@ impl Component for Launcher {
     fn update(&mut self, _message: Self::Message, _context: &ComponentContext<Self>) {}
 
     fn view(&self, _input: &Self::Input, context: &mut ViewContext<Self>) -> View {
-        context.window_visuals(WindowVisuals::new().backdrop(WindowBackdrop::Mica));
+        context.window_visuals(WindowVisuals::new().backdrop(SystemBackdrop::Mica));
 
-        StackPanel::new().children((TitleBar::new()
-            .title("Grid Craft Launcher")
-            .preferred_height(WindowTitleBarHeight::Tall),))
+        Grid::new().into()
     }
 }

@@ -3,7 +3,7 @@
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
     <assemblyIdentity
         type="win32"
-        name="InfyniteHeap.gcl"
+        name="InfyniteHeap.vcl"
         processorArchitecture="*"
         version="{{VERSION}}"
     />

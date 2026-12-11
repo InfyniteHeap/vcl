@@ -1,8 +1,8 @@
 const COMPANY_NAME: &str = "InfyniteHeap";
 const FILE_DESCRIPTION: &str = "A beautiful, fast and memory-safe Minecraft launcher.";
-const BINARY_NAME: &str = "GCL";
+const BINARY_NAME: &str = "VCL";
 const LEGAL_COPYRIGHT: &str = "Copyright \u{00A9} 2024-present InfyniteHeap.";
-const PRODUCT_NAME: &str = "Grid Craft Launcher";
+const PRODUCT_NAME: &str = "Voxel Craft Launcher";
 
 #[cfg(all(target_os = "windows", target_env = "msvc"))]
 fn parse_version(version: &str) -> [&str; 4] {
@@ -64,11 +64,11 @@ fn embed_resources() {
 
 #[cfg(all(target_os = "windows", target_env = "msvc"))]
 fn build_manifest(version: &str, out_dir: &str) -> std::path::PathBuf {
-    let raw_manifest = include_str!("res/gcl.exe.manifest");
+    let raw_manifest = include_str!("res/vcl.exe.manifest");
     let manifest = raw_manifest.replace("{{VERSION}}", &parse_version(version).join("."));
 
-    let manifest_path = std::path::Path::new(out_dir).join("gcl.exe.manifest");
-    std::fs::write(&manifest_path, manifest).expect("failed to write generated gcl.exe.manifest");
+    let manifest_path = std::path::Path::new(out_dir).join("vcl.exe.manifest");
+    std::fs::write(&manifest_path, manifest).expect("failed to write generated vcl.exe.manifest");
 
     manifest_path
 }
@@ -93,7 +93,7 @@ fn build_resource_file(version: &str, out_dir: &str) -> std::path::PathBuf {
         _ => "0",
     };
 
-    let raw_rc = include_str!("res/gcl.rc");
+    let raw_rc = include_str!("res/vcl.rc");
     let rc = format!("\u{FEFF}{raw_rc}")
         .replace("{{FILE_VERSION}}", &file_version)
         .replace("{{FILE_FLAGS}}", file_flags)
@@ -104,8 +104,8 @@ fn build_resource_file(version: &str, out_dir: &str) -> std::path::PathBuf {
         .replace("{{PRODUCT_NAME}}", PRODUCT_NAME)
         .replace("{{VERSION}}", version);
 
-    let rc_path = std::path::Path::new(out_dir).join("gcl.rc");
-    std::fs::write(&rc_path, rc).expect("failed to write generated gcl.rc");
+    let rc_path = std::path::Path::new(out_dir).join("vcl.rc");
+    std::fs::write(&rc_path, rc).expect("failed to write generated vcl.rc");
 
     rc_path
 }

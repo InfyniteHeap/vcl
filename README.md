@@ -1,8 +1,8 @@
-# Grid Craft Launcher
+# Voxel Craft Launcher
 
 > _Blocks, blocks, blocks..._
 
-Grid Craft Launcher (shorten as "GCL") is a beautiful, fast and memory-safe Minecraft launcher. Thanks to [windows-reactor](https://crates.io/crates/windows-reactor), it can not only present the same native Fluent UI as regular WinUI 3 apps (which are usually written in C# and XAML), but also keep high-performance and smooth.
+Voxel Craft Launcher (shorten as "VCL") is a beautiful, fast and memory-safe Minecraft launcher. Thanks to [windows-reactor](https://crates.io/crates/windows-reactor), it can not only present the same native Fluent UI as regular WinUI 3 apps (which are usually written in C# and XAML), but also keep high-performance and smooth.
 
 ## Features
 
@@ -22,13 +22,13 @@ Grid Craft Launcher (shorten as "GCL") is a beautiful, fast and memory-safe Mine
 ### Clone Repo
 
 ```bash
-git clone https://github.com/InfyniteHeap/gcl.git
+git clone https://github.com/InfyniteHeap/vcl.git
 ```
 
 ### Build and Run
 
 ```bash
-cd gcl
+cd vcl
 cargo run
 ```
 

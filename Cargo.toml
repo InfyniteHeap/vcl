@@ -1,18 +1,18 @@
 [package]
-name = "gcl"
+name = "vcl"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "GCL"
+name = "VCL"
 path = "src/main.rs"
 
 [dependencies]
-windows-reactor = "0.100"
+windows-reactor = "0.101"
 
 [build-dependencies]
 embed-resource = "3"
-windows-reactor-setup = "0.100"
+windows-reactor-setup = "0.101"
 
 [profile.dev]
 incremental = true
