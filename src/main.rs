@@ -1,9 +1,32 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod app;
+use gpui::{
+    AppContext, Context, IntoElement, Render, TitlebarOptions, Window, WindowBackgroundAppearance,
+    WindowOptions, div,
+};
+use gpui_platform::application;
 
-use windows_reactor::*;
+struct MainWindow {}
+
+impl Render for MainWindow {
+    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+    }
+}
 
 fn main() {
-    App::run_component::<app::Launcher>(()).expect("Failed to launch this app");
+    application().run(|cx| {
+        cx.open_window(
+            WindowOptions {
+                titlebar: Some(TitlebarOptions {
+                    title: Some("Voxel Craft Launcher".into()),
+                    ..Default::default()
+                }),
+                window_background: WindowBackgroundAppearance::MicaBackdrop,
+                ..Default::default()
+            },
+            |_, cx| cx.new(|_| MainWindow {}),
+        )
+        .detach();
+    });
 }

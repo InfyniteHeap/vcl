@@ -15,11 +15,8 @@ env:
 jobs:
   build:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        target: ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"]
 
     steps:
       - uses: actions/checkout@v7
       - name: Build
-        run: cargo build --target ${{ matrix.target }} --verbose
+        run: cargo build --verbose

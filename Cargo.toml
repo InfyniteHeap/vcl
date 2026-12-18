@@ -3,16 +3,12 @@ name = "vcl"
 version = "0.1.0"
 edition = "2024"
 
-[[bin]]
-name = "VCL"
-path = "src/main.rs"
-
 [dependencies]
-windows-reactor = "0.101"
+gpui = "0.3"
+gpui_platform = "0.3"
 
 [build-dependencies]
 embed-resource = "3"
-windows-reactor-setup = "0.101"
 
 [profile.dev]
 incremental = true
